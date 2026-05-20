@@ -1,0 +1,721 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ROLA Flow"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><title>ROLA Flow v0.29</title><style>
+body{margin:0;background:#101014;color:#f7efe1;font-family:system-ui,Segoe UI,sans-serif}header{padding:12px;background:#08080b;position:sticky;top:0;z-index:5}h1{margin:0;font-size:20px}.sub,.small{font-size:12px;color:#b9b0a7}.wrap{display:grid;gap:10px;padding:10px;max-width:1360px;margin:auto}@media(min-width:1000px){.wrap{grid-template-columns:1fr 1.15fr 1fr}.full{grid-column:1/-1}}.panel{background:#1c1c24;border:1px solid #4b4038;border-radius:14px;padding:10px}h2,h3{margin:8px 0}.top{display:flex;justify-content:space-between;align-items:center}.badge{background:#eee;color:#111;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:850}.blue{background:#1f5fba;color:#fff}.phase{text-align:center;background:#273248;border:1px solid #53617e;border-radius:12px;padding:10px;font-weight:950;font-size:18px}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}button,select{background:#2c2c36;color:#fff;border:1px solid #655b52;border-radius:9px;padding:7px 9px;font-weight:750;margin:2px;cursor:pointer}button:hover{background:#3b3b48}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#9d1f2b}.gold{background:#694d1f}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stat{background:#272731;border-radius:10px;text-align:center;padding:6px}.stat small{display:block;color:#b9b0a7;font-size:11px}.card{background:#f1e4c9;color:#17120d;border:2px solid #c0a36b;border-radius:10px;margin:6px 0;padding:8px}.name{font-size:16px;font-weight:950}.cat{font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.06em}.meta{font-size:11px;color:#574b3e;margin-top:5px;line-height:1.25}.Setup{border-color:#e9bd42}.Progressão{border-color:#4384d8}.Defesa{border-color:#48a263}.Domínio{border-color:#8850b8}.Finalização{border-color:#cf4d55}.Scramble{border-color:#111}.base{background:#111116;border:1px dashed #777;border-radius:10px;padding:8px;margin:8px 0}.objectiveBox{background:#16161d;border:1px solid #67583f;border-radius:10px;padding:8px;margin:8px 0}.xpbar{height:8px;background:#09090b;border:1px solid #66583f;border-radius:999px;overflow:hidden;margin-top:5px}.xpfill{height:100%;background:#c9aa5f;width:0%}.ready{color:#f1d495;font-weight:900}.controlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;width:100%;margin-top:8px}.controlGrid label{display:flex;flex-direction:column;gap:3px;background:#15151c;border:1px solid #3f3935;border-radius:10px;padding:7px}.hiddenHand{border:1px dashed #776b5d;background:#111116;border-radius:12px;padding:14px;text-align:center;color:#d8cab6}.modePill{display:inline-block;background:#2e261c;border:1px solid #7c6239;border-radius:999px;padding:3px 8px;font-size:12px;color:#f3d497;margin-left:6px}.turnBox{background:#121820;border:1px solid #55708c;border-radius:12px;padding:10px;margin:8px 0;text-align:center;font-weight:900}.turnBox .small{font-weight:500}.handoff{background:#21180e;border-color:#b88732;color:#ffe2a8}.safeScreen{background:#0f1117;border:1px dashed #6e7890;border-radius:12px;padding:18px;text-align:center;color:#dbe8ff}.homePanel{background:linear-gradient(135deg,#1b1b24,#111116);border:1px solid #6d5c37;border-radius:16px;padding:14px;margin:10px auto;max-width:1360px}.homeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}.homeCard{background:#15151c;border:1px solid #4b4038;border-radius:14px;padding:12px}.homeCard button{width:100%;min-height:44px}.racePanel{background:#11161f;border:1px solid #55708c;border-radius:12px;padding:9px;margin:8px 0;text-align:left}.raceLine{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #273248;padding:5px 0}.raceLine:last-child{border-bottom:0}.miniBar{height:7px;background:#09090b;border:1px solid #66583f;border-radius:999px;overflow:hidden;flex:1}.miniFill{height:100%;background:#c9aa5f}.installHint{background:#201a10;border:1px solid #87642c;border-radius:10px;padding:8px;margin-top:8px;color:#ffe5b0}.jsStatus{background:#2b1111;border:1px solid #a04d4d;border-radius:10px;padding:8px;margin-top:8px;color:#ffd6d6}.jsStatus.ok{background:#102819;border-color:#49a66a;color:#d8ffe4}.coachBox{background:#121820;border:1px solid #49657c;border-radius:12px;padding:9px;text-align:left;margin:8px 0}.coachBox b{color:#b9dcff}.reportBox{background:#171411;border:1px solid #846a37;border-radius:12px;padding:10px;text-align:left;margin-top:8px}.reportBox h3{color:#f2d187}.reportBox ul{margin:6px 0 6px 18px;padding:0}.warn{color:#ffcf8a;font-weight:800}@media(max-width:760px){header{position:static}.wrap{grid-template-columns:1fr}.panel{border-radius:10px}.card button,.base button,.row button,select{font-size:16px;min-height:38px}.card{padding:10px}.meta{font-size:12px}.log{max-height:260px}}.slotLabel{font-weight:900;color:#f1d495;margin-top:8px}.mat{border:5px solid #c9aa5f;border-radius:18px;background:#153d31;text-align:center;padding:16px;margin:8px 0}.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.zone{border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:10px}.zone.on{outline:3px solid #c9aa5f}.notice{background:#2b2416;border:1px solid #795f2b;border-radius:10px;padding:8px;margin:6px 0;color:#f8e7be}.routeBox{background:#101014;border:1px solid #4d5d50;border-radius:12px;padding:8px;text-align:left;margin-top:8px}.routeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.routeTitle{font-weight:900;color:#f1d495}.token{display:block;border:1px solid #9f8c6b;border-radius:999px;padding:3px 8px;margin:3px;font-size:11px;background:#211b13;color:#f7e3af}.slot{background:#0b0b0e;border:1px dashed #71665d;border-radius:10px;padding:7px;min-height:58px}.played{background:#f1e4c9;color:#17120d;border-left:8px solid #999;border-radius:8px;padding:7px;margin:3px 0;font-size:12px}.played.Setup{border-left-color:#e9bd42}.played.Progressão{border-left-color:#4384d8}.played.Defesa{border-left-color:#48a263}.played.Domínio{border-left-color:#8850b8}.played.Finalização{border-left-color:#cf4d55}.played.Scramble{border-left-color:#111}.log{height:360px;overflow:auto;background:#060607;border-radius:10px;padding:8px;font-size:13px}.log p{margin:0 0 6px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #41382f;padding:6px;text-align:left}th{background:#272731}
+</style></head><body><header><h1>ROLA Flow v0.29</h1><div class="sub">Versão local-friendly: diagnóstico de JavaScript e PWA seguro.</div></header>
+<section class="homePanel" id="homePanel">
+  <h2 style="margin:0">ROLA Flow</h2>
+  <div class="small">Escolha como quer treinar/jogar. A carreira, o PvP e o debug usam progressões separadas.</div>
+  <div class="homeGrid">
+    <div class="homeCard">
+      <b>Carreira vs Bot</b>
+      <p class="small">Seu treino pessoal, com XP de carreira, cenários e coach.</p>
+      <button class="primary" onclick="quickStart('bot')">Entrar na carreira</button>
+    </div>
+    <div class="homeCard">
+      <b>PvP Corrida de Faixas</b>
+      <p class="small">Dois jogadores no mesmo celular. XP de sessão. Vence quem chegar na preta.</p>
+      <button class="gold" onclick="quickStart('pvp')">Jogar PvP</button>
+    </div>
+    <div class="homeCard">
+      <b>Debug / teste de regras</b>
+      <p class="small">Mesa aberta para ver tudo e encontrar problemas no motor.</p>
+      <button onclick="quickStart('debug')">Abrir debug</button>
+    </div>
+  </div>
+  <noscript><div class="jsStatus">JavaScript está bloqueado. O app não consegue rodar sem JavaScript.</div></noscript><div id="jsStatus" class="jsStatus small">JavaScript ainda não carregou. Se os botões não funcionarem no celular, você provavelmente está vendo uma prévia/Quick Look do arquivo, não uma página executando no navegador.</div><div id="installHint" class="installHint small">Para jogar: abra no Safari/Chrome ou sirva a pasta por um servidor local/hosting. Abrir como prévia do app Arquivos no iPhone pode mostrar a tela, mas bloquear os botões.</div>
+</section>
+<div class="wrap">
+<section class="panel"><div class="top"><h2 id="titleA">Você</h2><span id="beltA" class="badge">Branca</span></div><div class="statgrid"><div class="stat"><small>Pontos</small><b id="ptsA">0</b></div><div class="stat"><small>XP</small><b id="xpA">0</b></div><div class="stat"><small>Mão</small><b id="handNA">0</b></div><div class="stat"><small>Usadas</small><b id="usedA">0</b></div></div><div class="objectiveBox"><b>Objetivo do rola</b><br><select id="objA" onchange="setObjective('A',this.value)"></select><div id="objDescA" class="small"></div><div id="xpProgA" class="small"></div><div class="xpbar"><div id="xpFillA" class="xpfill"></div></div></div><div class="base"><b>Ações-base permanentes</b><br><button onclick="chooseBase('A','Pegada')">Pegada</button><button onclick="chooseBase('A','Puxar Guarda')">Puxar Guarda</button><button onclick="chooseBase('A','Scramble')">Scramble</button><div class="small">No físico: essas ações podem ficar impressas no tabuleiro.</div></div><h3>Mão por slots</h3><div id="handA"></div><h3>Escolha</h3><div id="choiceA" class="slot"></div><h3>Sequência conectada</h3><div id="histA" class="slot"></div></section>
+<section class="panel"><div class="phase" id="phase">Escolha a abertura</div><div class="row" style="justify-content:center"><button class="primary" onclick="newGame()">Novo rola</button><button onclick="startFromZero()">Começar do zero</button><button class="gold" onclick="revealStep()">Revelar / resolver</button><button onclick="passPlayer('A')">Você passa</button><button id="passBBtn" onclick="passPlayer('B')">B passa</button></div><div class="controlGrid">
+<label class="small">Modo<select id="modeSelect" onchange="setMode(this.value)"><option value="bot">Jogador vs Bot</option><option value="pvp">PvP Corrida de Faixas</option><option value="debug">Debug / mesa aberta</option></select></label>
+<label class="small">Seu nível salvo<select id="profileLevel" onchange="setProfileLevel(this.value)"><option value="white">Branca</option><option value="blue">Azul</option><option value="purple">Roxa</option><option value="brown">Marrom</option></select></label>
+<label class="small pvpOnly">Duração PvP<select id="pvpLength" onchange="setPVPLength(this.value)"><option value="fast">Rápida: 18 XP</option><option value="standard">Padrão: 24 XP</option><option value="long">Longa: 40 XP</option></select></label>
+<label class="small pvpOnly">Corrida PvP<button type="button" onclick="resetPVPSession()">Nova corrida PvP</button></label>
+<label class="small">Faixa do bot<select id="botLevel" onchange="setBotLevel(this.value)"><option value="white">Branca</option><option value="blue">Azul</option><option value="purple">Roxa</option><option value="brown">Marrom</option></select></label>
+<label class="small">Estilo do bot<select id="botStyle" onchange="setBotStyle(this.value)"><option value="passador">Passador</option><option value="guardeiro">Guardeiro</option><option value="controlador">Controlador</option><option value="sobrevivente">Sobrevivente</option></select></label>
+<label class="small">Dificuldade<select id="botDifficulty" onchange="setBotDifficulty(this.value)"><option value="iniciante">Iniciante</option><option value="competente">Competente</option><option value="intencional">Intencional</option><option value="cruel">Cruel</option></select></label>
+<label class="small">Cenário de treino<select id="scenarioSelect" onchange="setScenario(this.value)"><option value="standing">Começar em pé</option><option value="guard_bottom">Você por baixo na Guarda</option><option value="guard_top">Você por cima na Guarda</option><option value="control_bottom">Você defensivo em Controle</option><option value="dominio_bottom">Você defensivo em Domínio</option></select></label>
+<label class="small debugOnly">Faixa A debug<select id="levelA" onchange="setLevel('A',this.value)"><option value="white">Branca</option><option value="blue">Azul</option><option value="purple">Roxa</option><option value="brown">Marrom</option></select></label>
+<label class="small debugOnly">Faixa B debug<select id="levelB" onchange="setLevel('B',this.value)"><option value="white">Branca</option><option value="blue">Azul</option><option value="purple">Roxa</option><option value="brown">Marrom</option></select></label>
+</div><div class="small" id="modeHelp">Modo principal: você joga como A, o bot joga como B. A mão do bot fica escondida.</div><div id="pvpTurnBox" class="turnBox" style="display:none"></div><div id="pvpRacePanel" class="racePanel" style="display:none"></div><div class="mat"><h2 id="matState">Neutro / Neutro</h2><div id="posState">Posição: em pé</div><div id="prepState" class="small">Ameaça viva: nenhuma</div><div class="zones"><div class="zone" id="zoneBoxA"><b>A</b><div id="zoneA">Neutro</div></div><div class="zone" id="zoneBoxB"><b>B</b><div id="zoneB">Neutro</div></div></div><div class="notice" id="summary">Round 1: escolha a abertura.</div><div class="routeBox"><div class="routeTitle">Rotas disponíveis agora</div><div id="routes" class="routeGrid"></div></div><div class="coachBox"><b>Coach</b><div id="coachNow" class="small"></div></div></div><div id="finalReport" class="reportBox" style="display:none"></div><h3>Log narrativo</h3><div id="log" class="log"></div></section>
+<section class="panel"><div class="top"><h2 id="titleB">Bot</h2><span id="beltB" class="badge">Branca</span></div><div class="statgrid"><div class="stat"><small>Pontos</small><b id="ptsB">0</b></div><div class="stat"><small>XP</small><b id="xpB">0</b></div><div class="stat"><small>Mão</small><b id="handNB">0</b></div><div class="stat"><small>Usadas</small><b id="usedB">0</b></div></div><div class="objectiveBox"><b>Objetivo do rola</b><br><select id="objB" onchange="setObjective('B',this.value)"></select><div id="objDescB" class="small"></div><div id="xpProgB" class="small"></div><div class="xpbar"><div id="xpFillB" class="xpfill"></div></div></div><div class="base"><b>Ações-base permanentes</b><br><button onclick="chooseBase('B','Pegada')">Pegada</button><button onclick="chooseBase('B','Puxar Guarda')">Puxar Guarda</button><button onclick="chooseBase('B','Scramble')">Scramble</button><div class="small">Finalização só vence se a ameaça viva não for neutralizada.</div></div><h3>Mão por slots</h3><div id="handB"></div><h3>Escolha</h3><div id="choiceB" class="slot"></div><h3>Sequência conectada</h3><div id="histB" class="slot"></div></section>
+<section class="panel full"><h3>Versão física da regra</h3><table><tr><th>Regra no app</th><th>Como representar no jogo físico</th></tr><tr><td>Ameaça viva</td><td>Coloque um marcador “Ameaça” sobre a carta que abriu Finalização. Remova se o adversário pontuar, defender ou escapar.</td></tr><tr><td>Reposição por categoria</td><td>Quando jogar uma carta da mão, compre imediatamente uma carta do mesmo deck/categoria. A carta comprada só será usada numa escolha futura.</td></tr><tr><td>Defesas explícitas</td><td>Cada carta de Defesa lista o que neutraliza. Se a defesa não bater com o ataque revelado, ela não interrompe.</td></tr><tr><td>Controle de Cabeça</td><td>Não pode abrir o rola em pé/neutro. Requer contato, vantagem, erro/scramble adversário ou posição ofensiva. No deck da branca, sai por enquanto; aparece a partir da azul.</td></tr><tr><td>Limite técnico</td><td>Ao atingir o limite da faixa, o jogador só pode passar ou usar ação-base/reação permitida. No físico: vire o marcador de sequência para “limite atingido”.</td></tr><tr><td>Slot Livre</td><td>Substitui a Finalização fixa nas faixas iniciais. No físico, use um mini-deck Livre por faixa. Azul e Roxa não são iguais: Roxa tem mais Domínio e maior chance de Finalização.</td></tr><tr><td>Cartas de Objetivo</td><td>No começo do rola, cada jogador escolhe/compra 1 objetivo da sua faixa. No modo Jogador vs Bot, o objetivo do jogador é o foco do treino; o bot também recebe objetivo para manter o motor consistente.</td></tr><tr><td>Progressão de XP</td><td>Pontos zeram a cada rola. XP fica numa trilha fora do mat. Ao atingir o marco da próxima faixa, o jogador pode trocar sua carta de estrutura da mão.</td></tr><tr><td>Criar espaço</td><td>Quando estiver defensivo em Controle/Domínio, Frame ou Escape criam uma janela de espaço. No físico, pode ser um pequeno token temporário ou simplesmente a carta Frame/Escape virada como lembrete até o fim do round.</td></tr><tr><td>Recuperar Guarda</td><td>Depois de criar espaço, jogue Recuperar Guarda para voltar para Guarda. Não pontua. Mova o marcador de posição para Guarda e mantenha os lados ofensivo/defensivo.</td></tr><tr><td>Estado vivo</td><td>O token no mat mostra Em pé, Guarda, Controle ou Domínio. A carta de referência do estado mostra rotas do ofensivo e do defensivo.</td></tr><tr><td>Puxar Guarda</td><td>Mova o token para Guarda. Quem puxou fica Defensivo/por baixo; o adversário fica Ofensivo/por cima, sem pontuar queda.</td></tr><tr><td>Rotas disponíveis</td><td>Carta de referência de posição: “Ofensivo pode: Pressão, Domínio, Isolar Braço. Defensivo pode: Frame, Escape, Scramble”.</td></tr><tr><td>Pressão abre Finalização só ofensivo</td><td>Texto na carta Pressão: “Abre Finalização apenas se você estiver Ofensivo.”</td></tr></table></section></div><script>
+const LEVELS={
+ white:{name:'Branca',max:3,rounds:5,slots:['Setup','Setup','Progressão','Defesa','Domínio','Livre']},
+ blue:{name:'Azul',max:4,rounds:6,slots:['Setup','Setup','Progressão','Progressão','Defesa','Domínio','Livre']},
+ purple:{name:'Roxa',max:5,rounds:7,slots:['Setup','Setup','Progressão','Progressão','Defesa','Domínio','Domínio','Livre']},
+ brown:{name:'Marrom',max:7,rounds:8,slots:['Setup','Setup','Progressão','Progressão','Defesa','Domínio','Domínio','Finalização','Livre']}
+};
+const BELT_ORDER=['white','blue','purple','brown'];
+const BELT_XP={white:0,blue:8,purple:22,brown:42,black:70};
+const BELT_NAMES={white:'Branca',blue:'Azul',purple:'Roxa',brown:'Marrom',black:'Preta'};
+const PVP_THRESHOLDS={
+ fast:{blue:3,purple:7,brown:12,black:18},
+ standard:{blue:4,purple:9,brown:15,black:24},
+ long:{blue:6,purple:14,brown:24,black:40}
+};
+const PVP_LENGTH_NAMES={fast:'Rápida',standard:'Padrão',long:'Longa'};
+let PVP_SESSION=loadPVPSession();
+function loadPVPSession(){try{return JSON.parse(localStorage.getItem('rolaPVPSession_v026'))||{xp:{A:0,B:0},winner:null}}catch(e){return {xp:{A:0,B:0},winner:null}}}
+function savePVPSession(){try{localStorage.setItem('rolaPVPSession_v026',JSON.stringify(PVP_SESSION))}catch(e){}}
+function getPVPThresholds(){return PVP_THRESHOLDS[APP_SETTINGS&&APP_SETTINGS.pvpLength?APP_SETTINGS.pvpLength:'standard']||PVP_THRESHOLDS.standard}
+function pvpLevelForXP(xp){let t=getPVPThresholds();if(xp>=t.black)return 'black';if(xp>=t.brown)return 'brown';if(xp>=t.purple)return 'purple';if(xp>=t.blue)return 'blue';return 'white'}
+function pvpPlayableLevel(s){let lvl=pvpLevelForXP((PVP_SESSION.xp&&PVP_SESSION.xp[s])||0);return lvl==='black'?'brown':lvl}
+function pvpNextBelt(s){let xp=(PVP_SESSION.xp&&PVP_SESSION.xp[s])||0,lvl=pvpLevelForXP(xp);if(lvl==='black')return null;if(lvl==='brown')return 'black';if(lvl==='purple')return 'brown';if(lvl==='blue')return 'purple';return 'blue'}
+function pvpProgressText(s){let xp=(PVP_SESSION.xp&&PVP_SESSION.xp[s])||0,next=pvpNextBelt(s),t=getPVPThresholds();if(!next)return '<span class="ready">Chegou na Preta da sessão ('+xp+'/'+t.black+' XP)</span>';return 'PvP: '+xp+'/'+t[next]+' XP para '+BELT_NAMES[next]+'. Meta final: '+t.black+' XP.'}
+function pvpProgressPercent(s){let xp=(PVP_SESSION.xp&&PVP_SESSION.xp[s])||0,lvl=pvpLevelForXP(xp),next=pvpNextBelt(s),t=getPVPThresholds();if(!next)return 100;let cur=lvl==='white'?0:t[lvl];let target=t[next];return Math.max(0,Math.min(100,((xp-cur)/(target-cur))*100))}
+function resetPVPSession(){PVP_SESSION={xp:{A:0,B:0},winner:null};savePVPSession();if(G&&G.mode==='pvp')newGame();else render();log('Nova Corrida PvP iniciada: ambos começam Branca com 0 XP de sessão.')}
+function checkPVPWinner(){if(!G||G.mode!=='pvp')return;let t=getPVPThresholds();['A','B'].forEach(s=>{if(!PVP_SESSION.winner&&(PVP_SESSION.xp[s]||0)>=t.black){PVP_SESSION.winner=s;savePVPSession();G.finished=true;G.winner=s;G.winMethod='Preta PvP';G.phase='Corrida PvP encerrada';log((s==='A'?'A':'B')+' chegou na Preta da sessão e venceu a Corrida PvP!')}})}
+function pvpScenarioHint(){if(!PVP_SESSION||!PVP_SESSION.xp)return '';let ax=PVP_SESSION.xp.A||0,bx=PVP_SESSION.xp.B||0;if(ax===bx)return 'Corrida empatada: cenário livre.';let behind=ax<bx?'A':'B';return 'Regra sugerida: jogador atrás ('+behind+') escolhe o próximo cenário.'}
+function resetPVPTurn(){if(G&&G.mode==='pvp')G.pvpTurn='A'}
+function advancePVPTurnAfterChoice(s){
+  if(!G||G.mode!=='pvp')return;
+  if(s==='A'){
+    G.pvpTurn='B';
+    G.phase='Passe o celular para o Jogador B';
+  }else{
+    G.pvpTurn='reveal';
+    G.phase='Ambos escolheram. Revelar / resolver';
+  }
+}
+function pvpTurnText(){
+  if(!G||G.mode!=='pvp')return '';
+  if(G.finished)return 'Corrida/Rola encerrado.';
+  if(G.pvpTurn==='A')return '<b>Turno do Jogador A</b><br><span class="small">Jogador B não deve olhar a tela. A escolha de B ficará escondida depois.</span>';
+  if(G.pvpTurn==='B')return '<b>Passe o celular para o Jogador B</b><br><span class="small">Jogador A já escolheu. A carta de A está escondida.</span>';
+  if(G.pvpTurn==='reveal')return '<b>Ambos escolheram</b><br><span class="small">Coloque o celular no centro e toque em Revelar / resolver.</span>';
+  return '';
+}
+
+
+const OBJECTIVES={
+ white:[
+  {id:'score',name:'Marcar pontos',xp:1,desc:'Marque qualquer ponto no rola.'},
+  {id:'defend',name:'Defesa correta',xp:1,desc:'Neutralize uma ação com uma defesa válida.'},
+  {id:'recover_guard',name:'Recuperar guarda',xp:1,desc:'Volte de Controle/Domínio para Guarda usando espaço.'},
+  {id:'composure',name:'Manter estrutura',xp:1,desc:'Marque ponto, defenda corretamente ou recupere guarda usando no máximo 1 Scramble.'}
+ ],
+ blue:[
+  {id:'win_points',name:'Vencer por pontos',xp:1,desc:'Vença o rola por pontos.'},
+  {id:'create_threat',name:'Criar ameaça viva',xp:1,desc:'Coloque um marcador de Ameaça Viva.'},
+  {id:'dominate',name:'Estabilizar domínio',xp:1,desc:'Conecte Domínio ou Isolar Braço.'},
+  {id:'recover_guard',name:'Recuperar guarda',xp:1,desc:'Recupere guarda depois de ser controlado.'}
+ ],
+ purple:[
+  {id:'dominate',name:'Dominar',xp:1,desc:'Conecte Domínio ou Isolar Braço.'},
+  {id:'create_threat',name:'Armar ameaça',xp:1,desc:'Crie Ameaça Viva.'},
+  {id:'win_points',name:'Controle por pontos',xp:1,desc:'Vença por pontos.'},
+  {id:'finish',name:'Finalizar com controle',xp:1,desc:'Vença por Finalização.'}
+ ],
+ brown:[
+  {id:'finish',name:'Finalizar',xp:1,desc:'Vença por Finalização.'},
+  {id:'no_scramble_win',name:'Vencer sem caos',xp:1,desc:'Vença sem usar Scramble.'},
+  {id:'dominate',name:'Domínio inevitável',xp:1,desc:'Conecte Domínio ou Isolar Braço.'},
+  {id:'pressure_cycle',name:'Pressão progressiva',xp:1,desc:'Conecte Domínio/Isolar Braço e crie Ameaça Viva no mesmo rola.'}
+ ]
+};
+const LIB={
+'Pegada':{name:'Pegada',cat:'Setup',slot:'Base',toCats:['Setup','Progressão'],after:'Abertura, Defesa, Setup',to:'Setup, Progressão',valid:'Sempre',effect:'Cria contato e contexto.'},
+'Puxar Guarda':{name:'Puxar Guarda',cat:'Setup',slot:'Base',toCats:['Setup','Progressão'],after:'Abertura',to:'Setup, Progressão',valid:'Somente em pé/neutro.',effect:'Vai por baixo na guarda; oponente por cima sem pontuar.'},
+'Scramble':{name:'Scramble',cat:'Scramble',slot:'Base',toCats:['Setup','Progressão','Defesa'],after:'Reação/caos',to:'Não conta bônus',valid:'Sempre, mas caótico.',effect:'Interrompe; perde carta no escuro; compra e revela.'},
+'Desequilíbrio':{name:'Desequilíbrio',cat:'Setup',slot:'Setup',toCats:['Progressão'],after:'Setup',to:'Progressão',valid:'Neutro/ofensivo.',effect:'Quebra estrutura e prepara avanço.'},
+'Pressão':{name:'Pressão',cat:'Setup',slot:'Setup',toCats:['Progressão','Domínio','Finalização'],after:'Setup, Progressão, ofensivo',to:'Progressão, Domínio, Finalização',valid:'Ofensivo ou após Progressão. Abre Finalização só se ofensivo.',effect:'Pressiona e limita movimento.',finalDef:['Frame','Escape','Scramble'],needsOffenseToThreat:true},
+'Quebrar Postura':{name:'Quebrar Postura',cat:'Setup',slot:'Setup',toCats:['Progressão','Finalização'],after:'Guarda por baixo, Puxar Guarda, contato',to:'Progressão, Finalização',valid:'Melhor quando você está na guarda por baixo.',effect:'Cria janela para atacar por baixo.',finalDef:['Postura','Scramble'],needsGuardBottomToThreat:true},
+'Controle de Cabeça':{name:'Controle de Cabeça',cat:'Setup',slot:'Setup',toCats:['Finalização','Progressão'],after:'Pegada, Desequilíbrio, erro/scramble adversário',to:'Finalização, Progressão',valid:'Não abre o rola do nada; requer contato/vantagem/erro.',effect:'Cria ameaça ao pescoço/cabeça.',finalDef:['Postura','Base','Scramble'],needsSetupOrOffenseToThreat:true},
+'Queda':{name:'Queda',cat:'Progressão',slot:'Progressão',toCats:['Progressão','Domínio'],after:'Setup',to:'Progressão, Domínio',valid:'Em pé/neutro.',effect:'+2 e fica ofensivo por cima.'},
+'Raspagem':{name:'Raspagem',cat:'Progressão',slot:'Progressão',toCats:['Progressão','Domínio'],after:'Setup, Defesa',to:'Progressão, Domínio',valid:'Você precisa estar defensivo/por baixo.',effect:'+2 e inverte para ofensivo.'},
+'Passagem':{name:'Passagem',cat:'Progressão',slot:'Progressão',toCats:['Domínio'],after:'Setup, Progressão',to:'Domínio',valid:'Você precisa estar ofensivo/por cima.',effect:'+3 e consolida controle.'},
+'Domínio':{name:'Domínio',cat:'Domínio',slot:'Domínio',toCats:['Finalização'],after:'Progressão conectada',to:'Finalização',valid:'Ofensivo após Progressão conectada.',effect:'Estabiliza posição dominante (+4).',finalDef:['Escape','Frame','Scramble'],needsOffenseToThreat:true},
+'Isolar Braço':{name:'Isolar Braço',cat:'Domínio',slot:'Domínio',toCats:['Finalização'],after:'Progressão conectada/controle',to:'Finalização',valid:'Ofensivo após Progressão conectada.',effect:'Isola um braço e prepara Finalização.',finalDef:['Frame','Escape','Scramble'],needsOffenseToThreat:true},
+'Frame':{name:'Frame',cat:'Defesa',slot:'Defesa',toCats:['Defesa','Setup'],after:'Ataque atual',to:'Defesa, Setup',valid:'Quando oponente progride/domina/finaliza.',effect:'Cria espaço e interrompe.'},
+'Base':{name:'Base',cat:'Defesa',slot:'Defesa',toCats:['Defesa','Setup'],after:'Ataque atual',to:'Defesa, Setup',valid:'Contra desequilíbrio/progressão/controle de cabeça.',effect:'Bloqueia avanço e reconstrói postura.'},
+'Postura':{name:'Postura',cat:'Defesa',slot:'Defesa',toCats:['Defesa','Setup'],after:'Quebra de postura/ameaça de cabeça',to:'Defesa, Setup',valid:'Contra postura quebrada/controle de cabeça.',effect:'Recupera alinhamento.'},
+'Escape':{name:'Escape',cat:'Defesa',slot:'Defesa',toCats:['Defesa','Setup'],after:'Domínio/finalização',to:'Defesa, Setup',valid:'Quando está dominado ou sob finalização.',effect:'Sai da ameaça e reduz controle.'},
+'Recuperar Guarda':{name:'Recuperar Guarda',cat:'Defesa',slot:'Defesa',toCats:['Setup','Progressão'],after:'Frame/Escape criando espaço',to:'Guarda',valid:'Defensivo em Controle/Domínio após criar espaço.',effect:'Gasta a janela de espaço e volta para Guarda sem pontuar. Você continua por baixo; oponente por cima.'},
+'Finalização':{name:'Finalização',cat:'Finalização',slot:'Finalização',toCats:[],after:'Ameaça viva',to:'Fim',valid:'Você precisa ter Ameaça viva.',effect:'Vence se não for defendida no mesmo passo.'}};
+const POOLS={
+ Setup:['Desequilíbrio','Pressão','Quebrar Postura','Controle de Cabeça'],
+ Progressão:['Queda','Raspagem','Passagem'],
+ Defesa:['Frame','Base','Postura','Escape','Recuperar Guarda'],
+ Domínio:['Domínio','Isolar Braço'],
+ Finalização:['Finalização'],
+ Livre:['Finalização','Defesa','Setup','Progressão']
+};
+const POOLS_BY_LEVEL={
+  white:{
+    Setup:['Desequilíbrio','Pressão','Quebrar Postura'],
+    Progressão:['Queda','Raspagem','Passagem'],
+    Defesa:['Frame','Base','Postura','Escape','Recuperar Guarda'],
+    Domínio:['Domínio','Isolar Braço'],
+    Livre:['Finalização','Defesa','Setup','Progressão']
+  },
+  blue:{
+    Setup:['Desequilíbrio','Pressão','Quebrar Postura','Controle de Cabeça'],
+    Progressão:['Queda','Raspagem','Passagem'],
+    Defesa:['Frame','Base','Postura','Escape','Recuperar Guarda'],
+    Domínio:['Domínio','Isolar Braço'],
+    Livre:['Finalização','Defesa','Domínio','Progressão']
+  },
+  purple:{
+    Setup:['Desequilíbrio','Pressão','Quebrar Postura','Controle de Cabeça'],
+    Progressão:['Queda','Raspagem','Passagem'],
+    Defesa:['Frame','Base','Postura','Escape','Recuperar Guarda'],
+    Domínio:['Domínio','Isolar Braço'],
+    Livre:['Finalização','Finalização','Domínio','Domínio','Progressão','Defesa']
+  },
+  brown:{
+    Setup:['Desequilíbrio','Pressão','Quebrar Postura','Controle de Cabeça'],
+    Progressão:['Queda','Raspagem','Passagem'],
+    Defesa:['Frame','Base','Postura','Escape','Recuperar Guarda'],
+    Domínio:['Domínio','Isolar Braço'],
+    Finalização:['Finalização'],
+    Livre:['Finalização','Finalização','Finalização','Domínio','Domínio','Progressão','Defesa']
+  }
+};
+let G;
+let CAREER_XP = loadCareerXP();
+
+function loadCareerXP(){
+  try{
+    return JSON.parse(localStorage.getItem('rolaCareerXP_v022_clean')) || {A:0,B:0};
+  }catch(e){
+    return {A:0,B:0};
+  }
+}
+function saveCareerXP(){
+  try{ localStorage.setItem('rolaCareerXP_v022_clean', JSON.stringify(CAREER_XP)); }catch(e){}
+}
+function syncCareerXP(){
+  if(G && G.players){
+    if(G.mode==='pvp'){
+      G.players.A.xp = (PVP_SESSION.xp&&PVP_SESSION.xp.A)||0;
+      G.players.B.xp = (PVP_SESSION.xp&&PVP_SESSION.xp.B)||0;
+      return;
+    }
+    G.players.A.xp = CAREER_XP.A || 0;
+    G.players.B.xp = (G.mode==='bot') ? 0 : (CAREER_XP.B || 0);
+  }
+}
+function awardXP(side, amount){
+  if(G && G.mode==='pvp'){
+    PVP_SESSION.xp[side]=(PVP_SESSION.xp[side]||0)+amount;
+    savePVPSession();
+    syncCareerXP();
+    checkPVPWinner();
+    return;
+  }
+  // No modo principal, só o jogador humano acumula carreira.
+  // O bot pode vencer o rola, mas não progride na sua trilha de XP.
+  if(G && G.mode==='bot' && side==='B'){
+    syncCareerXP();
+    return;
+  }
+  CAREER_XP[side] = (CAREER_XP[side] || 0) + amount;
+  saveCareerXP();
+  syncCareerXP();
+}
+function resetCareerXP(silent=false){
+  if(!silent && !confirm('Começar do zero? Isto zera seu XP acumulado neste navegador.')) return;
+  CAREER_XP = {A:0,B:0};
+  saveCareerXP();
+  syncCareerXP();
+  if(!silent)log('Carreira reiniciada: XP zerado.');
+  render();
+}
+function startFromZero(){
+  if(!confirm('Começar do começo? Isto zera XP/corrida deste modo e inicia novo rola.')) return;
+  if(G&&G.mode==='pvp'){
+    PVP_SESSION={xp:{A:0,B:0},winner:null};
+    savePVPSession();
+    newGame();
+    log('Corrida PvP zerada: ambos começam Branca com 0 XP.');
+    return;
+  }
+  CAREER_XP = {A:0,B:0};
+  saveCareerXP();
+  if(G){G.players.A.xp=0;G.players.B.xp=0;}
+  newGame();
+  log('Você começou do começo: XP 0.');
+}function newObjTrack(){return {scored:false,defended:false,survived:true,cleanScore:false,threat:false,dominated:false,finalized:false,wonByPoints:false,won:false,noScramble:true};}
+function objectiveById(level,id){let arr=OBJECTIVES[level]||OBJECTIVES.white;return arr.find(o=>o.id===id)||arr[0];}
+function setObjective(s,id){if(!G||!G.players)return;G.players[s].objective=id;render();}
+function getNextBelt(level){let idx=BELT_ORDER.indexOf(level);return idx>=0&&idx<BELT_ORDER.length-1?BELT_ORDER[idx+1]:'black';}
+function progressText(s){
+ if(G&&G.mode==='pvp')return pvpProgressText(s);
+ if(G&&G.mode==='bot'&&s==='B')return 'Bot sem XP de carreira.';
+ let P=G.players[s],xp=CAREER_XP[s]||0,next=getNextBelt(P.level),target=BELT_XP[next];
+ if(!target)return 'Faixa máxima do protótipo.';
+ if(xp>=target)return '<span class="ready">Pronto para '+BELT_NAMES[next]+' ('+xp+'/'+target+' XP)</span>';
+ return 'Progresso: '+xp+'/'+target+' XP para '+BELT_NAMES[next]+'.';
+}
+function progressPercent(s){
+ if(G&&G.mode==='pvp')return pvpProgressPercent(s);
+ if(G&&G.mode==='bot'&&s==='B')return 0;
+ let P=G.players[s],xp=CAREER_XP[s]||0,cur=BELT_XP[P.level]||0,next=getNextBelt(P.level),target=BELT_XP[next]||cur+1;
+ return Math.max(0,Math.min(100,((xp-cur)/(target-cur))*100));
+}
+function renderObjectiveUI(s){let P=G.players[s],sel=document.getElementById('obj'+s);if(!sel)return;let arr=OBJECTIVES[P.level]||OBJECTIVES.white;if(sel.dataset.level!==P.level){sel.innerHTML=arr.map(o=>`<option value="${o.id}">${o.name} (+${o.xp} XP)</option>`).join('');sel.dataset.level=P.level;if(!arr.find(o=>o.id===P.objective))P.objective=arr[0].id;}sel.value=P.objective;let obj=objectiveById(P.level,P.objective);document.getElementById('objDesc'+s).textContent=obj.desc;document.getElementById('xpProg'+s).innerHTML=progressText(s);document.getElementById('xpFill'+s).style.width=progressPercent(s)+'%';}
+function checkObjective(s){
+ let P=G.players[s],T=G.objTrack[s],obj=objectiveById(P.level,P.objective);
+ let ok=false;
+ if(obj.id==='score')ok=T.scored;
+ if(obj.id==='defend')ok=T.defended;
+ if(obj.id==='recover_guard')ok=G.stats&&G.stats[s]&&G.stats[s].recoveredGuard>0;
+ if(obj.id==='composure')ok=G.stats&&G.stats[s]&&(T.scored||T.defended||G.stats[s].recoveredGuard>0)&&G.stats[s].scrambles<=1;
+ if(obj.id==='win_points')ok=T.wonByPoints;
+ if(obj.id==='create_threat')ok=T.threat;
+ if(obj.id==='dominate')ok=T.dominated;
+ if(obj.id==='finish')ok=T.finalized;
+ if(obj.id==='no_scramble_win')ok=T.won&&T.noScramble;
+ if(obj.id==='pressure_cycle')ok=T.dominated&&T.threat;
+ let label=(G.mode==='bot'&&s==='A')?'Você':(G.mode==='bot'&&s==='B')?'Bot':s;
+ if(ok){
+   awardXP(s,obj.xp);
+   if(!(G.mode==='bot'&&s==='B'))log(label+' cumpriu objetivo "'+obj.name+'" e ganha +'+obj.xp+' XP.');
+   else log('Bot cumpriu objetivo "'+obj.name+'". XP do bot não é contabilizado.');
+ }else{
+   log(label+' não cumpriu objetivo "'+obj.name+'".');
+ }
+}
+function awardObjectives(){if(!G||G.objectivesAwarded)return;G.objectivesAwarded=true;['A','B'].forEach(checkObjective);}
+function c(n){return {...LIB[n],id:Math.random().toString(36).slice(2)}}
+function drawSlot(s,level='white'){
+ let p=(POOLS_BY_LEVEL[level]&&POOLS_BY_LEVEL[level][s])||POOLS[s];
+ let pick=p[Math.floor(Math.random()*p.length)];
+ let card;
+ if(['Setup','Progressão','Defesa','Domínio','Finalização'].includes(pick)){
+   let sub=(POOLS_BY_LEVEL[level]&&POOLS_BY_LEVEL[level][pick])||POOLS[pick];
+   card=c(sub[Math.floor(Math.random()*sub.length)]);
+ } else {
+   card=c(pick);
+ }
+ if(s==='Livre')card.slot='Livre';
+ return card;
+}
+function replaceSameSlot(side,slot){
+ if(!slot||slot==='Base'||slot==='Passar')return;
+ let P=G.players[side];
+ let newCard=drawSlot(slot,P.level);
+ P.hand.push(newCard);
+ log(side+' repõe o slot '+slot+' e compra '+newCard.name+'.');
+}
+let BOT_ACTING=false;
+let APP_SETTINGS=loadAppSettings();
+function loadAppSettings(){
+  try{return JSON.parse(localStorage.getItem('rolaSettingsV21')||'{}')}catch(e){return {}}
+}
+function saveAppSettings(){
+  localStorage.setItem('rolaSettingsV21',JSON.stringify(APP_SETTINGS));
+}
+function val(id, fallback){
+  let el=document.getElementById(id);
+  return el?el.value:fallback;
+}
+function setControlValue(id, value){
+  let el=document.getElementById(id);
+  if(el)el.value=value;
+}
+function currentMode(){return val('modeSelect',APP_SETTINGS.mode||'bot')}
+function syncSettingsControls(){
+  APP_SETTINGS.mode=APP_SETTINGS.mode||'bot';
+  APP_SETTINGS.profileLevel=APP_SETTINGS.profileLevel||'white';
+  APP_SETTINGS.botLevel=APP_SETTINGS.botLevel||'blue';
+  APP_SETTINGS.botStyle=APP_SETTINGS.botStyle||'passador';
+  APP_SETTINGS.botDifficulty=APP_SETTINGS.botDifficulty||'competente';
+  APP_SETTINGS.scenario=APP_SETTINGS.scenario||'standing';
+  APP_SETTINGS.pvpLength=APP_SETTINGS.pvpLength||'standard';
+  setControlValue('modeSelect',APP_SETTINGS.mode);
+  setControlValue('profileLevel',APP_SETTINGS.profileLevel);
+  setControlValue('botLevel',APP_SETTINGS.botLevel);
+  setControlValue('botStyle',APP_SETTINGS.botStyle);
+  setControlValue('botDifficulty',APP_SETTINGS.botDifficulty);
+  setControlValue('scenarioSelect',APP_SETTINGS.scenario);
+  setControlValue('pvpLength',APP_SETTINGS.pvpLength);
+}
+function setMode(v){APP_SETTINGS.mode=v;saveAppSettings();newGame();}
+function setProfileLevel(v){APP_SETTINGS.profileLevel=v;saveAppSettings();newGame();}
+function setBotLevel(v){APP_SETTINGS.botLevel=v;saveAppSettings();newGame();}
+function setBotStyle(v){APP_SETTINGS.botStyle=v;saveAppSettings();render();}
+function setBotDifficulty(v){APP_SETTINGS.botDifficulty=v;saveAppSettings();render();}
+function setScenario(v){APP_SETTINGS.scenario=v;saveAppSettings();newGame();}
+function setPVPLength(v){APP_SETTINGS.pvpLength=v;saveAppSettings();resetPVPSession();}
+function userCanControl(s){
+  if(!G)return true;
+  if(G.mode==='bot'&&s==='B'&&!BOT_ACTING)return false;
+  if(G.mode==='pvp')return G.pvpTurn===s;
+  return true;
+}
+
+function quickStart(mode){
+  APP_SETTINGS.mode=mode;
+  if(mode==='bot'){
+    APP_SETTINGS.profileLevel=APP_SETTINGS.profileLevel||'white';
+    APP_SETTINGS.botLevel=APP_SETTINGS.botLevel||'blue';
+  }
+  if(mode==='pvp'&&!PVP_SESSION)PVP_SESSION={xp:{A:0,B:0},winner:null};
+  saveAppSettings();
+  newGame();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pvpPlayerRaceLine(s){
+  let xp=(PVP_SESSION.xp&&PVP_SESSION.xp[s])||0,lvl=pvpLevelForXP(xp),play=pvpPlayableLevel(s),next=pvpNextBelt(s),t=getPVPThresholds();
+  let target=next?t[next]:t.black;
+  let pct=pvpProgressPercent(s);
+  let title='Jogador '+s+': '+(lvl==='black'?'Preta':BELT_NAMES[play])+' — '+xp+'/'+target+' XP'+(next?' para '+BELT_NAMES[next]:'');
+  return '<div class="raceLine"><div style="min-width:150px">'+title+'</div><div class="miniBar"><div class="miniFill" style="width:'+pct+'%"></div></div></div>';
+}
+function renderPVPRacePanel(){
+  let box=document.getElementById('pvpRacePanel');
+  if(!box)return;
+  if(!G||G.mode!=='pvp'){box.style.display='none';box.innerHTML='';return;}
+  let t=getPVPThresholds();
+  box.style.display='block';
+  box.innerHTML='<b>Corrida PvP — '+PVP_LENGTH_NAMES[APP_SETTINGS.pvpLength||'standard']+'</b>'
+    + pvpPlayerRaceLine('A')
+    + pvpPlayerRaceLine('B')
+    + '<div class="small">Meta final: '+t.black+' XP para Preta. '+pvpScenarioHint()+'</div>';
+}
+function markJSReady(){
+  let s=document.getElementById('jsStatus');
+  if(s){s.className='jsStatus ok small';s.textContent='JavaScript carregado. Os botões devem funcionar.';}
+}
+function registerServiceWorker(){
+  // Service Worker/PWA só funciona em http/https. Em file:// ele falha ou é bloqueado.
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+    }
+  }
+}
+function player(level){let defaultObj=(OBJECTIVES[level]&&OBJECTIVES[level][0]?OBJECTIVES[level][0].id:'score');return {level,hand:[],choice:null,history:[],points:0,xp:0,zone:'Neutro',space:false,usedCount:0,hadScore:false,usedScramble:false,broken:false,lastCard:null,clean:true,canDominate:false,threat:null,objective:defaultObj}}function initPlayer(level){let P=player(level);refill(P);return P}function refill(P){let need=[...LEVELS[P.level].slots];P.hand=P.hand.filter(card=>{let i=need.indexOf(card.slot);if(i>=0){need.splice(i,1);return true}return false});need.forEach(s=>P.hand.push(drawSlot(s,P.level)))}function newStats(){return {scored:0,gotPassed:0,recoveredGuard:0,createdSpace:0,scrambles:0,defenses:0,threats:0,dominions:0,submitted:false,wasSubmitted:false};}
+function applyScenario(){
+  let sc=APP_SETTINGS.scenario||'standing',A=G.players.A,B=G.players.B;
+  if(sc==='standing'){
+    G.position='em pé';A.zone='Neutro';B.zone='Neutro';
+    log('Cenário: começar em pé.');
+  }
+  if(sc==='guard_bottom'){
+    G.position='guarda';A.zone='Defensivo';B.zone='Ofensivo';
+    log('Cenário: você começa por baixo na Guarda.');
+  }
+  if(sc==='guard_top'){
+    G.position='guarda';A.zone='Ofensivo';B.zone='Defensivo';
+    log('Cenário: você começa por cima na Guarda.');
+  }
+  if(sc==='control_bottom'){
+    G.position='controle';A.zone='Defensivo';B.zone='Ofensivo';
+    log('Cenário: você começa defensivo em Controle. Treino ideal: Frame/Escape → Recuperar Guarda.');
+  }
+  if(sc==='dominio_bottom'){
+    G.position='domínio';A.zone='Defensivo';B.zone='Ofensivo';
+    log('Cenário: você começa defensivo em Domínio. Treino ideal: sobreviver, limpar ameaça e recuperar guarda.');
+  }
+}
+function scenarioName(){
+  let sc=APP_SETTINGS.scenario||'standing';
+  return {standing:'Começar em pé',guard_bottom:'Você por baixo na Guarda',guard_top:'Você por cima na Guarda',control_bottom:'Você defensivo em Controle',dominio_bottom:'Você defensivo em Domínio'}[sc]||'Começar em pé';
+}
+function newGame(){
+ syncSettingsControls();
+ let mode=currentMode();
+ let levelA=mode==='bot'?(APP_SETTINGS.profileLevel||'white'):(mode==='pvp'?pvpPlayableLevel('A'):val('levelA','white'));
+ let levelB=mode==='bot'?(APP_SETTINGS.botLevel||'blue'):(mode==='pvp'?pvpPlayableLevel('B'):val('levelB','white'));
+ G={mode:mode,pvpTurn:(mode==='pvp'?'A':null),round:1,step:1,phase:'Escolha a abertura',position:'em pé',finished:false,winner:null,winMethod:null,objectivesAwarded:false,objTrack:{A:newObjTrack(),B:newObjTrack()},stats:{A:newStats(),B:newStats()},players:{A:initPlayer(levelA),B:initPlayer(levelB)}};
+ syncCareerXP();
+ document.getElementById('log').innerHTML='';
+ log('===== NOVO ROLA =====');
+ if(mode==='bot')log('Modo Jogador vs Bot: você é '+LEVELS[levelA].name+' contra bot '+LEVELS[levelB].name+' ('+(APP_SETTINGS.botStyle||'passador')+' / '+(APP_SETTINGS.botDifficulty||'competente')+').');
+ else if(mode==='pvp')log('Modo PvP Corrida de Faixas: A '+LEVELS[levelA].name+' ('+(PVP_SESSION.xp.A||0)+' XP) vs B '+LEVELS[levelB].name+' ('+(PVP_SESSION.xp.B||0)+' XP). Duração: '+PVP_LENGTH_NAMES[APP_SETTINGS.pvpLength]+'.');
+ else log('Modo Debug / mesa aberta.');
+ if(mode==='bot')log('Pontos zerados. Seu XP: '+(CAREER_XP.A||0)+'. O bot não acumula XP de carreira.');
+ else if(mode==='pvp')log('XP de sessão ativo. Primeiro a chegar na Preta vence. Modo passa-o-celular ativo: A escolhe, depois B, depois revelar. '+pvpScenarioHint());
+ else log('Pontos zerados. XP acumulado preservado: A '+CAREER_XP.A+' / B '+CAREER_XP.B+'. Escolha/confirmar objetivos antes de revelar.');
+ applyScenario();
+ render();
+}function setLevel(s,l){
+ if(G&&G.mode!=='debug')return;
+ G.players[s]=initPlayer(l);
+ G.players[s].xp=CAREER_XP[s]||0;
+ if(G.objTrack)G.objTrack[s]=newObjTrack();
+ log(s+' agora é '+LEVELS[l].name+'. XP acumulado preservado. Objetivo atualizado para a nova faixa.');
+ render();
+}function other(s){return s==='A'?'B':'A'}
+function chooseBase(s,n){if(!userCanControl(s))return alert(G.mode==='pvp'?'Agora é a vez do outro jogador.':'No modo Jogador vs Bot, o bot escolhe sozinho.');choose(s,c(n),null)}
+function chooseFromHand(s,i){if(!userCanControl(s))return alert(G.mode==='pvp'?'Agora é a vez do outro jogador.':'No modo Jogador vs Bot, a mão do bot fica escondida.');choose(s,G.players[s].hand[i],i)}
+function choose(s,card,idx){
+ let P=G.players[s];
+ if(G.finished)return;
+ if(P.choice)return alert((s==='A'?'Você':'B')+' já escolheu.');
+ if(!['Scramble','Defesa','Passar'].includes(card.cat)&&P.usedCount>=LEVELS[P.level].max)return alert((s==='A'?'Você':'B')+' atingiu limite técnico.');
+ if(!valid(s,card))return alert('Carta inválida: '+card.valid);
+ if(idx!==null){P.hand.splice(idx,1);replaceSameSlot(s,card.slot)}
+ P.choice=card;
+ if(G.mode==='pvp')advancePVPTurnAfterChoice(s);
+ render();
+ if(s==='A'&&G.mode==='bot')botTurn();
+}
+function passPlayer(s){
+ if(!userCanControl(s))return alert(G.mode==='pvp'?'Agora é a vez do outro jogador.':'No modo Jogador vs Bot, o bot escolhe sozinho.');
+ if(G.finished)return;
+ if(G.players[s].choice)return alert((s==='A'?'Você':'B')+' já escolheu.');
+ G.players[s].choice={name:'Passar',cat:'Passar',slot:'Passar',toCats:[]};
+ if(G.mode==='pvp')advancePVPTurnAfterChoice(s);
+ render();
+ if(s==='A'&&G.mode==='bot')botTurn();
+}
+function valid(s,card){let P=G.players[s],O=G.players[other(s)];
+if(G.finished)return false;
+// Controle de Cabeça não abre o rola do nada. Requer contato/vantagem/erro anterior.
+if(card.name==='Controle de Cabeça'&&G.step===1&&G.position==='em pé'&&P.zone==='Neutro'&&!P.lastCard&&!O.broken&&!O.usedScramble)return false;
+// Puxar Guarda só existe em pé/neutro. No físico: mover para Guarda; quem puxou fica por baixo.
+if(card.name==='Puxar Guarda'&&(G.position!=='em pé'||P.zone==='Defensivo'))return false;
+if(card.name==='Queda'&&G.position!=='em pé')return false;
+if(card.name==='Raspagem'&&P.zone!=='Defensivo')return false;
+if(card.name==='Passagem'&&!(P.zone==='Ofensivo'&&G.position==='guarda'))return false;
+if(card.name==='Recuperar Guarda'&&!(P.zone==='Defensivo'&&['controle','domínio'].includes(G.position)&&P.space))return false;
+if(card.cat==='Domínio'&&!(P.zone==='Ofensivo'&&P.canDominate))return false;
+if(card.cat==='Finalização')return !!P.threat;
+return true}function connects(s,card){let P=G.players[s];if(!P.lastCard)return true;if(card.cat==='Passar'||card.cat==='Scramble')return true;return (P.lastCard.toCats||[]).includes(card.cat)}function isScoringAttack(card){return ['Progressão','Domínio'].includes(card.cat)}
+const DEF_TARGETS={
+  Frame:['Pressão','Passagem','Domínio','Isolar Braço','Finalização'],
+  Base:['Desequilíbrio','Queda','Raspagem','Controle de Cabeça'],
+  Postura:['Quebrar Postura','Controle de Cabeça','Finalização'],
+  Escape:['Domínio','Isolar Braço','Finalização'],
+  'Recuperar Guarda':[]
+};
+function defenseFits(defCard,targetCard){
+  if(!defCard||defCard.cat!=='Defesa'||!targetCard||targetCard.name==='Passar')return false;
+  return (DEF_TARGETS[defCard.name]||[]).includes(targetCard.name)||(['Finalização'].includes(targetCard.cat)&&(DEF_TARGETS[defCard.name]||[]).includes('Finalização'));
+}
+function resolveRecoverGuard(defSide,defCard,atkSide,atkCard){
+  let P=G.players[defSide];
+  if(!(P.zone==='Defensivo'&&['controle','domínio'].includes(G.position)&&P.space)){
+    log(defSide+' tenta recuperar guarda sem ter criado espaço. Primeiro use Frame/Escape.');
+    commit(defSide,defCard,false);
+    commit(atkSide,atkCard,true);
+    return;
+  }
+  log(defSide+' usa a janela de espaço para recuperar guarda antes de '+atkSide+' consolidar '+atkCard.name+'.');
+  commit(defSide,defCard,true);
+  markDirty(atkSide);
+}
+function resolveInvalidDefense(defSide,defCard,atkSide,atkCard){
+  log(defSide+' tenta defender com '+defCard.name+', mas isso não neutraliza '+atkCard.name+'.');
+  commit(defSide,defCard,false);
+  commit(atkSide,atkCard,true);
+}
+
+function candidateActions(s){
+ let P=G.players[s],list=[];
+ ['Pegada','Puxar Guarda','Scramble'].forEach(n=>list.push({card:c(n),idx:null,source:'base'}));
+ P.hand.forEach((card,i)=>list.push({card:card,idx:i,source:'hand'}));
+ list.push({card:{name:'Passar',cat:'Passar',slot:'Passar',toCats:[]},idx:null,source:'pass'});
+ return list.filter(x=>x.card.name==='Passar'||(valid(s,x.card)&&(['Scramble','Defesa'].includes(x.card.cat)||P.usedCount<LEVELS[P.level].max)));
+}
+function scoreBotAction(s,item){
+ let card=item.card,P=G.players[s],O=G.players[other(s)];
+ let style=APP_SETTINGS.botStyle||'passador',diff=APP_SETTINGS.botDifficulty||'competente';
+ let score=1+Math.random()*0.15;
+ if(card.name==='Passar')score-= diff==='iniciante'?0:2;
+ if(card.name==='Scramble')score+=O.threat?4:-0.7;
+ if(O.threat){
+   if(card.cat==='Defesa'&&defenseFits(card,{name:'Finalização',cat:'Finalização'}))score+=8;
+   if(card.name==='Scramble')score+=5;
+   if(card.cat!=='Defesa'&&card.name!=='Scramble')score-=3;
+ }
+ if(P.threat&&card.cat==='Finalização')score+= diff==='cruel'?10:7;
+ if(card.name==='Finalização'&&!P.threat)score-=10;
+ if(P.zone==='Ofensivo'){
+   if(['Passagem','Domínio','Isolar Braço','Pressão','Controle de Cabeça','Finalização'].includes(card.name))score+=3;
+   if(style==='controlador'&&['Domínio','Isolar Braço','Pressão'].includes(card.name))score+=3;
+   if(style==='passador'&&['Pressão','Passagem'].includes(card.name))score+=3;
+ }
+ if(P.zone==='Defensivo'){
+   if(['Raspagem','Quebrar Postura','Frame','Escape','Scramble','Recuperar Guarda'].includes(card.name))score+=3;
+   if(['controle','domínio'].includes(G.position)&&!P.space&&['Frame','Escape'].includes(card.name))score+=6;
+   if(['controle','domínio'].includes(G.position)&&P.space&&card.name==='Recuperar Guarda')score+=10;
+   if(style==='guardeiro'&&['Quebrar Postura','Raspagem','Finalização'].includes(card.name))score+=3;
+   if(style==='sobrevivente'&&['Frame','Escape','Scramble','Base','Postura','Recuperar Guarda'].includes(card.name))score+=3;
+ }
+ if(G.position==='em pé'){
+   if(['Pegada','Desequilíbrio','Queda'].includes(card.name))score+=2;
+   if(style==='guardeiro'&&card.name==='Puxar Guarda')score+=3;
+ }
+ if(card.cat==='Defesa')score+= diff==='iniciante'?0:(style==='sobrevivente'?3:1);
+ if(card.cat==='Domínio')score+= diff==='cruel'?3:1;
+ if(card.cat==='Setup')score+=1;
+ if(card.cat==='Progressão')score+=2;
+ if(diff==='iniciante')score+=Math.random()*5;
+ if(diff==='competente')score+=Math.random()*2;
+ if(diff==='intencional')score+=Math.random()*0.8;
+ if(diff==='cruel'){
+   score+=Math.random()*0.4;
+   if(card.name==='Scramble'&&!O.threat)score-=2;
+ }
+ return score;
+}
+function botPick(s){
+ let options=candidateActions(s);
+ if(!options.length)return {card:{name:'Passar',cat:'Passar',slot:'Passar',toCats:[]},idx:null};
+ if((APP_SETTINGS.botDifficulty||'competente')==='iniciante')return options[Math.floor(Math.random()*options.length)];
+ options.sort((a,b)=>scoreBotAction(s,b)-scoreBotAction(s,a));
+ return options[0];
+}
+function botTurn(){
+ if(!G||G.mode!=='bot'||G.finished||G.players.B.choice)return;
+ let pick=botPick('B');
+ BOT_ACTING=true;
+ try{choose('B',pick.card,pick.idx);}
+ finally{BOT_ACTING=false;}
+ log('Bot escolheu uma carta. Revele para resolver.');
+}
+function revealStep(){
+ if(G.finished)return alert('Rola encerrado. Clique em Novo rola.');
+ if(G.mode==='pvp'&&G.pvpTurn!=='reveal')return alert('No PvP, Jogador A e Jogador B precisam escolher antes de revelar.');
+ if(!G.players.A.choice||!G.players.B.choice)return alert('A e B precisam escolher ou passar.');
+ log('--- Round '+G.round+' / passo '+G.step+' ---');
+ let A=G.players.A.choice,B=G.players.B.choice;
+ let labelA=G.mode==='bot'?'Você':'A',labelB=G.mode==='bot'?'Bot':'B';
+ log(labelA+' revela '+A.name+'. '+labelB+' revela '+B.name+'.');
+ resolvePair(A,B);
+ afterStep();
+}
+function resolvePair(a,b){if(a.name==='Passar'&&b.name==='Passar'){log('Ambos passam. O round acaba.');return endRound()}if(a.cat==='Finalização'||b.cat==='Finalização')return resolveFinalization(a,b);if(a.name===b.name&&a.name!=='Passar'){log('Ambos usam '+a.name+'. As ações se anulam.');markDirty('A');markDirty('B');return}if(a.cat==='Scramble'&&b.cat==='Scramble'){log('Ambos usam Scramble. O caos se anula, mas ambos se expõem.');scrambleCost('A');scrambleCost('B');commit('A',a,false);commit('B',b,false);return}if(a.cat==='Scramble'){scrambleResolve('A',b);return}if(b.cat==='Scramble'){scrambleResolve('B',a);return}if(a.name==='Recuperar Guarda'){resolveRecoverGuard('A',a,'B',b);return}
+if(b.name==='Recuperar Guarda'){resolveRecoverGuard('B',b,'A',a);return}
+if(a.cat==='Defesa'&&b.cat!=='Defesa'&&b.name!=='Passar'){
+  if(defenseFits(a,b)){log('A defende com '+a.name+' e interrompe '+b.name+' de B.');G.objTrack.A.defended=true;if(G.stats)G.stats.A.defenses++;clearThreat('B','defesa de A');G.players.B.broken=true;commit('A',a,false);return}
+  resolveInvalidDefense('A',a,'B',b);return
+}
+if(b.cat==='Defesa'&&a.cat!=='Defesa'&&a.name!=='Passar'){
+  if(defenseFits(b,a)){log('B defende com '+b.name+' e interrompe '+a.name+' de A.');G.objTrack.B.defended=true;if(G.stats)G.stats.B.defenses++;clearThreat('A','defesa de B');G.players.A.broken=true;commit('B',b,false);return}
+  resolveInvalidDefense('B',b,'A',a);return
+}if(a.cat==='Defesa'&&b.cat==='Defesa'){log('Ambos defendem. Ninguém progride.');commit('A',a,false);commit('B',b,false);return}if(isScoringAttack(a)&&isScoringAttack(b)){log('As duas ações tentam progredir/dominar ao mesmo tempo. Não há pontuação limpa simultânea.');markDirty('A');markDirty('B');return}if((a.name==='Puxar Guarda'&&b.name==='Queda')||(a.name==='Queda'&&b.name==='Puxar Guarda')){if(a.name==='Puxar Guarda'){commit('A',a,true);markDirty('B');log('A puxou guarda antes de B estabilizar queda limpa. Sem pontos de queda.')}else{commit('B',b,true);markDirty('A');log('B puxou guarda antes de A estabilizar queda limpa. Sem pontos de queda.')}return}if(isScoringAttack(a)&&b.cat==='Setup'){
+  if(G.players.A.broken){commit('A',a,false);commit('B',b,true);return}
+  commit('A',a,true);markDirty('B');log('A pontua/controla; o setup de B não fica vivo.');return
+}
+if(isScoringAttack(b)&&a.cat==='Setup'){
+  if(G.players.B.broken){commit('B',b,false);commit('A',a,true);return}
+  commit('B',b,true);markDirty('A');log('B pontua/controla; o setup de A não fica vivo.');return
+}commit('A',a,true);commit('B',b,true)}
+function resolveFinalization(a,b){let finA=a.cat==='Finalização'&&!!G.players.A.threat,finB=b.cat==='Finalização'&&!!G.players.B.threat;if(a.cat==='Finalização'&&b.cat==='Finalização'){if(finA&&!finB){commit('A',a,true);markDirty('B')}else if(finB&&!finA){commit('B',b,true);markDirty('A')}else{log('As duas finalizações aparecem ao mesmo tempo. Sem controle claro para finalizar.');markDirty('A');markDirty('B')}return}if(a.cat==='Finalização'){if(!finA){log('A tenta Finalização sem ameaça viva. Falha.');markDirty('A');if(b.name!=='Passar')commit('B',b,true);return}if(isValidFinalDefense('A',b)){log('B neutraliza a Finalização de A com '+b.name+'.');clearThreat('A','defesa válida');commit('B',b,false);markDirty('A');return}commit('A',a,true);return}if(b.cat==='Finalização'){if(!finB){log('B tenta Finalização sem ameaça viva. Falha.');markDirty('B');if(a.name!=='Passar')commit('A',a,true);return}if(isValidFinalDefense('B',a)){log('A neutraliza a Finalização de B com '+a.name+'.');clearThreat('B','defesa válida');commit('A',a,false);markDirty('B');return}commit('B',b,true);return}}
+function isValidFinalDefense(attacker,defCard){if(defCard.cat==='Scramble')return true;if(defCard.cat!=='Defesa')return false;let allowed=(G.players[attacker].threat&&G.players[attacker].threat.defenses)||[];return allowed.includes(defCard.name)}function markDirty(s){G.players[s].clean=false}function clearThreat(s,why){if(G.players[s].threat)log('Ameaça viva de '+s+' removida por '+why+'.');G.players[s].threat=null}
+function canCreateSpace(s){let P=G.players[s];return P.zone==='Defensivo'&&['controle','domínio'].includes(G.position)}
+function createSpace(s,why){let P=G.players[s];if(canCreateSpace(s)){P.space=true;if(G.stats)G.stats[s].createdSpace++;log(s+' cria espaço com '+why+'. Agora Recuperar Guarda está disponível.')}}
+function clearSpace(s,why){let P=G.players[s];if(P.space)log('Espaço de '+s+' removido por '+why+'.');P.space=false}
+function clearOpponentAfterScore(s){let O=G.players[other(s)];O.lastCard=null;O.canDominate=false;O.clean=false;clearSpace(other(s),'pontuação/controle do adversário');clearThreat(other(s),'pontuação/controle do adversário')}
+function canOpenThreat(s,card){let P=G.players[s],O=G.players[other(s)];if(!card.finalDef)return false;if(card.name==='Pressão')return P.zone==='Ofensivo';if(card.name==='Quebrar Postura')return P.zone==='Defensivo'&&G.position==='guarda';if(card.name==='Controle de Cabeça')return P.zone==='Ofensivo'||P.lastCard||O.broken||O.usedScramble;if(card.name==='Domínio')return P.zone==='Ofensivo'&&G.position==='domínio';if(card.name==='Isolar Braço')return P.zone==='Ofensivo'&&(G.position==='controle'||G.position==='domínio');return false}
+function scrambleResolve(s,oppCard){
+ if(oppCard.name==='Passar'||oppCard.cat==='Defesa'){
+   log(s+' usa Scramble sem alvo válido. Scramble não interrompe '+oppCard.name+', mas ainda cobra custo.');
+   scrambleCost(s);commit(s,c('Scramble'),false);return
+ }
+ log(s+' usa Scramble e interrompe '+oppCard.name+' de '+other(s)+'.');
+ scrambleCost(s);clearThreat(other(s),'Scramble');G.players[other(s)].broken=true;commit(s,c('Scramble'),false)
+}
+function commit(s,card,effect){let P=G.players[s];if(card.name==='Passar')return;if(P.broken&&['Progressão','Domínio','Finalização'].includes(card.cat)){log(s+' perde conexão em '+card.name+' por causa da interrupção.');P.broken=false;P.clean=false;return}if(card.cat!=='Scramble'&&card.cat!=='Defesa'&&!connects(s,card)){log(s+' falha: '+(P.lastCard?P.lastCard.name:'início')+' não conecta com '+card.name+'.');P.lastCard=null;P.clean=false;return}P.history.push(card);if(card.cat!=='Scramble'&&card.cat!=='Defesa')P.usedCount++;if(card.cat==='Scramble'){P.usedScramble=true;P.clean=false}if(card.cat==='Defesa'){P.clean=false;if(['Frame','Escape'].includes(card.name))createSpace(s,card.name);}if(effect)applyEffect(s,card);if(card.cat!=='Scramble'&&card.cat!=='Defesa')P.lastCard=card}
+function applyEffect(s,card){let P=G.players[s],O=G.players[other(s)];
+// Correção v0.14: Puxar Guarda é Setup, mas também muda o estado físico da luta.
+// Por isso precisa resolver antes do bloco genérico de Setup.
+// No físico: mova o marcador para Guarda; quem puxou fica Defensivo, o outro fica Ofensivo.
+if(card.name==='Puxar Guarda'){
+  P.zone='Defensivo';
+  O.zone='Ofensivo';
+  G.position='guarda';
+  log(s+' puxa guarda: a luta vai para GUARDA. '+s+' fica defensivo por baixo; '+other(s)+' fica ofensivo por cima sem pontuar.');
+  return;
+}
+if(card.name==='Recuperar Guarda'){
+  if(P.zone==='Defensivo'&&['controle','domínio'].includes(G.position)&&P.space){
+    P.space=false;
+    P.zone='Defensivo';
+    O.zone='Ofensivo';
+    G.position='guarda';
+    P.canDominate=false;
+    clearThreat(other(s),'recuperação de guarda');
+    if(G.stats)G.stats[s].recoveredGuard++;
+    log(s+' recupera guarda: a luta volta para GUARDA. '+s+' continua defensivo por baixo; '+other(s)+' fica ofensivo por cima. Sem pontos.');
+  }else{
+    log(s+' tenta recuperar guarda, mas ainda não criou espaço suficiente. Use Frame/Escape primeiro.');
+    P.clean=false;
+  }
+  return;
+}
+if(card.cat==='Setup'){log(s+' cria contexto com '+card.name+'.');if(canOpenThreat(s,card)){P.threat={from:card.name,defenses:card.finalDef};G.objTrack[s].threat=true;if(G.stats)G.stats[s].threats++;log(s+' coloca marcador AMEAÇA VIVA em '+card.name+'. Defesas: '+card.finalDef.join(', ')+'.')}else if(card.finalDef){log(card.name+' não abriu Finalização neste contexto.')}return}if(card.name==='Queda'){P.points+=2;P.zone='Ofensivo';O.zone='Defensivo';G.position='guarda';P.hadScore=true;P.canDominate=true;G.objTrack[s].scored=true;if(G.stats)G.stats[s].scored+=2;clearOpponentAfterScore(s);log(s+' conecta queda limpa e marca 2 pontos.');return}if(card.name==='Raspagem'){P.points+=2;P.zone='Ofensivo';O.zone='Defensivo';G.position='guarda';P.hadScore=true;P.canDominate=true;G.objTrack[s].scored=true;if(G.stats)G.stats[s].scored+=2;clearOpponentAfterScore(s);log(s+' conecta raspagem e marca 2 pontos.');return}if(card.name==='Passagem'){P.points+=3;P.zone='Ofensivo';O.zone='Defensivo';G.position='controle';P.hadScore=true;P.canDominate=true;G.objTrack[s].scored=true;if(G.stats){G.stats[s].scored+=3;G.stats[other(s)].gotPassed++;}clearOpponentAfterScore(s);log(s+' conecta passagem e marca 3 pontos.');return}if(card.name==='Domínio'){P.points+=4;P.zone='Ofensivo';O.zone='Defensivo';G.position='domínio';P.hadScore=true;P.canDominate=false;G.objTrack[s].scored=true;G.objTrack[s].dominated=true;if(G.stats){G.stats[s].scored+=4;G.stats[s].dominions++;}clearOpponentAfterScore(s);log(s+' estabiliza domínio e marca 4 pontos.');if(canOpenThreat(s,card)){P.threat={from:card.name,defenses:card.finalDef};G.objTrack[s].threat=true;if(G.stats)G.stats[s].threats++;log(s+' coloca marcador AMEAÇA VIVA em Domínio. Defesas: '+card.finalDef.join(', ')+'.')}return}if(card.name==='Isolar Braço'){P.zone='Ofensivo';O.zone='Defensivo';G.position='controle';P.canDominate=false;G.objTrack[s].dominated=true;if(G.stats)G.stats[s].dominions++;log(s+' isola um braço e prepara Finalização.');if(canOpenThreat(s,card)){P.threat={from:card.name,defenses:card.finalDef};G.objTrack[s].threat=true;if(G.stats)G.stats[s].threats++;log(s+' coloca marcador AMEAÇA VIVA em Isolar Braço. Defesas: '+card.finalDef.join(', ')+'.')}return}if(card.cat==='Finalização'){awardXP(s,2);G.finished=true;G.winner=s;G.winMethod='Finalização';G.objTrack[s].finalized=true;G.objTrack[s].won=true;G.objTrack[other(s)].survived=false;if(G.stats){G.stats[s].submitted=true;G.stats[other(s)].wasSubmitted=true;}log(s+' conecta Finalização após '+(P.threat?P.threat.from:'preparação')+' e vence o rola (+2 XP).');awardObjectives();return}}
+function scrambleCost(s){let P=G.players[s];P.usedScramble=true;P.clean=false;if(G.stats)G.stats[s].scrambles++;if(G.objTrack)G.objTrack[s].noScramble=false;if(!P.hand.length){log(s+' não tem carta para perder.');return}let i=Math.floor(Math.random()*P.hand.length),removed=P.hand.splice(i,1)[0];log(s+' perde uma carta no escuro ('+removed.name+').');refill(P);let shown=P.hand[P.hand.length-1];log(s+' repõe a mão por slot e revela '+shown.name+'.')}
+function afterStep(){G.players.A.choice=null;G.players.B.choice=null;if(G.finished)return finishRola();if(G.mode==='pvp')G.pvpTurn='A';G.step++;let max=Math.max(LEVELS[G.players.A.level].max,LEVELS[G.players.B.level].max);if(G.players.A.usedCount>=LEVELS[G.players.A.level].max&&G.players.B.usedCount>=LEVELS[G.players.B.level].max)return endRound();if(G.step>max)return endRound();G.phase='Escolha a próxima carta';document.getElementById('summary').textContent='Escolha a próxima carta, reação ou passe.';render()}
+function endRound(){if(G.mode==='pvp')G.pvpTurn='A';['A','B'].forEach(s=>{let P=G.players[s];P.choice=null;P.history=[];P.usedCount=0;P.hadScore=false;P.usedScramble=false;P.broken=false;P.lastCard=null;P.clean=true;P.canDominate=false;if(P.threat)log('Ameaça viva de '+s+' expira no fim do round.');P.threat=null;if(P.space)log('Espaço de '+s+' expira no fim do round.');P.space=false;refill(P)});log('Round '+G.round+' encerrado.');G.round++;if(G.round>Math.max(LEVELS[G.players.A.level].rounds,LEVELS[G.players.B.level].rounds))return finishByPoints();G.step=1;G.phase='Escolha a abertura';document.getElementById('summary').textContent='Round '+G.round+': escolha a abertura.';render()}function buildCoachAdvice(){
+  if(!G||!G.stats)return '';
+  let S=G.stats.A,parts=[];
+  if(S.wasSubmitted)parts.push('Você foi finalizado. Prioridade: reconhecer ameaça viva e responder com Defesa válida ou Scramble antes de tentar progredir.');
+  if(S.gotPassed>=2)parts.push('Você foi passado '+S.gotPassed+' vezes. Próxima meta: jogar Frame/Postura antes da Passagem conectar.');
+  if((APP_SETTINGS.scenario==='control_bottom'||APP_SETTINGS.scenario==='dominio_bottom')&&S.recoveredGuard===0)parts.push('Você começou em posição ruim e não recuperou guarda. Próxima meta: buscar Frame/Escape → Recuperar Guarda.');
+  if(S.scrambles>=3)parts.push('Você usou Scramble '+S.scrambles+' vezes. Scramble salva, mas custa mão e não deve virar plano principal.');
+  if(S.recoveredGuard>0)parts.push('Boa: você recuperou guarda '+S.recoveredGuard+' vez(es). Isso é exatamente a saída que faltava no modelo anterior.');
+  if(S.scored>0)parts.push('Você marcou '+S.scored+' ponto(s). Agora tente transformar ponto em controle, não apenas trocar ação por ação.');
+  if(parts.length===0)parts.push('Rola limpo, mas sem grande evento. Próxima meta: cumprir um objetivo específico e criar ameaça viva.');
+  return parts.map(x=>'<li>'+x+'</li>').join('');
+}
+function buildFinalReport(){
+  if(!G||!G.finished)return '';
+  let A=G.stats.A,B=G.stats.B,result=G.winMethod==='Empate'?'Empate':(G.mode==='pvp'?(G.winner+' venceu por '+G.winMethod):(G.winner==='A'?'Você venceu por '+G.winMethod:'Bot venceu por '+G.winMethod));
+  return `<h3>Relatório do rola</h3>
+  <div><b>Resultado:</b> ${result}</div>
+  <div><b>Cenário:</b> ${scenarioName()}</div>
+  <table>
+  <tr><th>Métrica</th><th>A</th><th>B</th></tr>
+  <tr><td>Pontos marcados</td><td>${A.scored}</td><td>${B.scored}</td></tr>
+  <tr><td>Foi passado</td><td>${A.gotPassed}</td><td>${B.gotPassed}</td></tr>
+  <tr><td>Criou espaço</td><td>${A.createdSpace}</td><td>${B.createdSpace}</td></tr>
+  <tr><td>Recuperou guarda</td><td>${A.recoveredGuard}</td><td>${B.recoveredGuard}</td></tr>
+  <tr><td>Scrambles</td><td>${A.scrambles}</td><td>${B.scrambles}</td></tr>
+  <tr><td>Defesas válidas</td><td>${A.defenses}</td><td>${B.defenses}</td></tr>
+  <tr><td>Ameaças criadas</td><td>${A.threats}</td><td>${B.threats}</td></tr>
+  </table>
+  <div class="warn">Leitura do coach</div><ul>${buildCoachAdvice()}</ul>`;
+}
+function updateFinalReport(){
+  let box=document.getElementById('finalReport');
+  if(!box)return;
+  if(G&&G.finished){box.style.display='block';box.innerHTML=buildFinalReport();}
+  else {box.style.display='none';box.innerHTML='';}
+}
+function coachNowText(){
+  if(!G)return '';
+  let A=G.players.A;
+  if(G.finished)return 'Rola encerrado. Leia o relatório abaixo e escolha se quer repetir o cenário.';
+  if(A.space&&A.zone==='Defensivo'&&['controle','domínio'].includes(G.position))return 'Você criou espaço. Agora a rota principal é Recuperar Guarda antes que o bot volte a controlar.';
+  if(A.zone==='Defensivo'&&G.position==='controle')return 'Você está defensivo em Controle. Plano: crie espaço com Frame/Escape. Quando aparecer espaço, use Recuperar Guarda. Scramble é emergência, não plano.';
+  if(A.zone==='Defensivo'&&G.position==='domínio')return 'Você está defensivo em Domínio. Prioridade: limpar ameaça, criar espaço com Escape/Frame e depois Recuperar Guarda.';
+  if(A.zone==='Defensivo'&&G.position==='guarda')return 'Você está por baixo na Guarda. Rotas: Quebrar Postura → ameaça, ou Raspagem para inverter. Se o bot pressionar, Frame/Postura.';
+  if(A.zone==='Ofensivo'&&G.position==='guarda')return 'Você está por cima na Guarda. Rotas: Pressão/Postura → Passagem. Não force Finalização sem ameaça viva.';
+  if(A.zone==='Ofensivo'&&(G.position==='controle'||G.position==='domínio'))return 'Você está controlando. Agora transforme controle em Domínio/Ameaça Viva, ou vença por pontos se a finalização não aparecer.';
+  if(G.position==='em pé')return 'Em pé: busque Pegada/Desequilíbrio antes de Queda. Puxar Guarda muda para Guarda sem pontuar.';
+  return 'Leia a posição, escolha uma rota e evite jogar carta só porque está disponível.';
+}
+function finishByPoints(){if(G.players.A.points>G.players.B.points){G.winner='A';G.winMethod='Pontos';G.objTrack.A.won=true;G.objTrack.A.wonByPoints=true;awardXP('A',1);log('Fim do rola: A vence por pontos e ganha +1 XP.')}else if(G.players.B.points>G.players.A.points){G.winner='B';G.winMethod='Pontos';G.objTrack.B.won=true;G.objTrack.B.wonByPoints=true;awardXP('B',1);log('Fim do rola: B vence por pontos e ganha +1 XP.')}else{G.winMethod='Empate';log('Fim do rola: empate.')}awardObjectives();G.finished=true;G.phase='Rola encerrado';render()}function finishRola(){G.phase='Rola encerrado';render()}
+function render(){
+ if(!G)return;
+ syncSettingsControls();
+ document.getElementById('phase').textContent=G.phase;
+ document.getElementById('titleA').innerHTML=G.mode==='bot'?'Você <span class="modePill">perfil salvo</span>':(G.mode==='pvp'?'Jogador A <span class="modePill">Corrida PvP</span>':'Jogador A');
+ document.getElementById('titleB').innerHTML=G.mode==='bot'?'Bot <span class="modePill">'+(APP_SETTINGS.botDifficulty||'competente')+'</span>':(G.mode==='pvp'?'Jogador B <span class="modePill">Corrida PvP</span>':'Jogador B');
+ let debugEls=document.querySelectorAll('.debugOnly');debugEls.forEach(el=>el.style.display=G.mode==='debug'?'flex':'none');
+ let pvpEls=document.querySelectorAll('.pvpOnly');pvpEls.forEach(el=>el.style.display=G.mode==='pvp'?'flex':'none');
+ let passB=document.getElementById('passBBtn');if(passB)passB.style.display=G.mode==='bot'?'none':'inline-block';
+ let help=document.getElementById('modeHelp');if(help)help.textContent=G.mode==='bot'?'Você joga como A. O bot joga como B com mão escondida. Escolha sua carta e depois revele.':(G.mode==='pvp'?'PvP Corrida: XP de sessão separado da carreira. Use o fluxo passa-o-celular. '+pvpScenarioHint():'Debug mostra as duas mãos e permite controlar os dois lados.');
+ let turnBox=document.getElementById('pvpTurnBox');if(turnBox){turnBox.style.display=G.mode==='pvp'?'block':'none';turnBox.className='turnBox '+(G.pvpTurn==='B'?'handoff':'');turnBox.innerHTML=pvpTurnText();}renderPVPRacePanel();
+ ['A','B'].forEach(s=>{let P=G.players[s],L=LEVELS[P.level];document.getElementById('belt'+s).textContent=L.name;document.getElementById('belt'+s).className='badge';document.getElementById('pts'+s).textContent=P.points;document.getElementById('xp'+s).textContent=(G.mode==='bot'&&s==='B')?'—':P.xp;document.getElementById('handN'+s).textContent=P.hand.length;document.getElementById('used'+s).textContent=P.usedCount+'/'+L.max;document.getElementById('zone'+s).textContent=P.zone+(P.space?' + espaço':'');let levelEl=document.getElementById('level'+s);if(levelEl)levelEl.value=P.level;renderHand(s);renderChoice(s);renderHist(s);renderObjectiveUI(s)});document.getElementById('matState').textContent=G.players.A.zone+' / '+G.players.B.zone;document.getElementById('posState').textContent='Posição: '+G.position;document.getElementById('zoneBoxA').classList.toggle('on',G.players.A.zone!=='Neutro');document.getElementById('zoneBoxB').classList.toggle('on',G.players.B.zone!=='Neutro');let tA=G.players.A.threat?G.players.A.threat.from+' (defesas: '+G.players.A.threat.defenses.join(', ')+')':'nenhuma';let tB=G.players.B.threat?G.players.B.threat.from+' (defesas: '+G.players.B.threat.defenses.join(', ')+')':'nenhuma';document.getElementById('prepState').textContent='Ameaça viva — A: '+tA+' | B: '+tB;renderRoutes();let cbox=document.getElementById('coachNow');if(cbox)cbox.textContent=coachNowText();updateFinalReport();}
+function renderHand(s){let box=document.getElementById('hand'+s);box.innerHTML='';
+if(G.mode==='pvp'&&G.pvpTurn!==s){
+  let msg=G.pvpTurn==='reveal'?'Ambos já escolheram. Clique em Revelar / resolver.':('Mão escondida. Turno atual: Jogador '+G.pvpTurn+'.');
+  box.innerHTML='<div class="safeScreen">'+msg+'<br><span class="small">'+G.players[s].hand.length+' cartas na mão.</span></div>';
+  return;
+}
+if(G.mode==='bot'&&s==='B'){box.innerHTML='<div class="hiddenHand">Mão do bot escondida.<br><span class="small">'+G.players.B.hand.length+' cartas na mão. A escolha será revelada junto com a sua.</span></div>';return}let grouped={Setup:[],Progressão:[],Defesa:[],Domínio:[],Finalização:[],Livre:[]};G.players[s].hand.forEach((card,i)=>(grouped[card.slot]||[]).push([card,i]));Object.keys(grouped).forEach(slot=>{if(!grouped[slot].length)return;box.innerHTML+=`<div class="slotLabel">${slot}</div>`;grouped[slot].forEach(([card,i])=>{let ok=valid(s,card)&&(['Scramble','Defesa'].includes(card.cat)||G.players[s].usedCount<LEVELS[G.players[s].level].max);let defenseInfo=card.finalDef?`<br><b>Se abrir Finalização, defesas:</b> ${card.finalDef.join(', ')}`:'';box.innerHTML+=`<div class="card ${card.cat}"><div class="cat">${card.cat}</div><div class="name">${card.name}</div><div class="meta"><b>Vem depois:</b> ${card.after}<br><b>Vai para:</b> ${card.to}<br><b>Válida:</b> ${card.valid}${defenseInfo}</div><button ${ok?'':'disabled'} onclick="chooseFromHand('${s}',${i})">${ok?'Escolher':'Não jogável agora'}</button></div>`})})}function renderChoice(s){let b=document.getElementById('choice'+s);b.innerHTML='';let card=G.players[s].choice;if(card){
+ if(G.mode==='pvp'&&!G.finished)b.innerHTML='<div class="played">Jogador '+s+' já escolheu. Carta escondida até revelar.</div>';
+ else if(G.mode==='bot'&&s==='B'&&!G.finished)b.innerHTML='<div class="played">Bot já escolheu. Revelar para ver.</div>';
+ else b.innerHTML=`<div class="played ${card.cat}"><b>${card.name}</b> (${card.cat})</div>`;
+}}function renderHist(s){let b=document.getElementById('hist'+s);b.innerHTML='';G.players[s].history.forEach((card,i)=>b.innerHTML+=`<div class="played ${card.cat}">${i+1}. <b>${card.name}</b> (${card.cat})</div>`)}
+function routesFor(s){let P=G.players[s],opp=G.players[other(s)],off=P.zone==='Ofensivo',def=P.zone==='Defensivo',lines=[];if(G.position==='em pé'){lines.push('Entrar: Pegada → Desequilíbrio → Queda');lines.push('Alternativa: Puxar Guarda → Quebrar Postura');lines.push('Defender: Base/Postura contra avanço')}else if(G.position==='guarda'){if(off){lines.push('Por cima: Pressão → Passagem');lines.push('Após Passagem: Domínio ou Isolar Braço');lines.push('Neutralizar guarda: Postura/Base')}else if(def){lines.push('Por baixo: Quebrar Postura → Raspagem');lines.push('Defender: Frame/Escape/Scramble');lines.push('Se abrir ameaça: Finalização')}}else if(G.position==='controle'){if(off){lines.push('Controle: Domínio → Finalização');lines.push('Controle: Isolar Braço → Finalização');lines.push('Manter: Pressão')}else{lines.push('Defensivo: Frame/Escape → Recuperar Guarda');lines.push('Recuperar Guarda: volta para Guarda sem pontos');lines.push('Emergência: Scramble')}}else if(G.position==='domínio'){if(off){lines.push('Domínio: Finalização');lines.push('Domínio: Isolar Braço → Finalização');lines.push('Manter controle e vencer por pontos')}else{lines.push('Defensivo: Escape/Frame → Recuperar Guarda');lines.push('Recuperar Guarda: volta para Guarda sem pontos');lines.push('Emergência: Scramble')}}if(P.threat)lines.unshift('AMEAÇA VIVA: pode jogar Finalização. Defesas dele: '+P.threat.defenses.join(', '));if(opp.threat)lines.unshift('PERIGO: adversário ameaça Finalização. Responda com: '+opp.threat.defenses.join(', '));return lines}function renderRoutes(){let box=document.getElementById('routes');let a=routesFor('A').map(x=>`<div class="token">${x}</div>`).join('');let b=routesFor('B').map(x=>`<div class="token">${x}</div>`).join('');box.innerHTML=`<div><b>A</b>${a}</div><div><b>B</b>${b}</div>`}function log(t){let el=document.getElementById('log'),p=document.createElement('p');p.textContent='• '+t;el.prepend(p)}newGame();
+markJSReady();
+registerServiceWorker();
+</script></body></html>

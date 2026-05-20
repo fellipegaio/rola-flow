@@ -1,0 +1,13 @@
+{
+  "version": "v0.29",
+  "checks": {
+    "version_updated": true,
+    "js_status_added": true,
+    "service_worker_guarded": true,
+    "direct_html_created": true,
+    "node_check": "ok",
+    "runtime_stub_check": true
+  },
+  "runtime_error": "",
+  "diagnosis": "Se o indicador de JavaScript não mudar para verde no celular, o problema é o modo de abertura do arquivo (prévia/Quick Look bloqueando JS), não a lógica dos botões."
+}
